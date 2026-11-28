@@ -1,5 +1,5 @@
 {
-    "name": "gudulelapointe/opensim-kit",
+    "name": "way4os/opensim-kit",
     "description": "The packages of OpenSimulator for Debian and Ubuntu, and the metapackage of its environment",
     "type": "project",
     "license": "AGPL-3.0-or-later",

@@ -21,7 +21,7 @@ Decided items are marked ✅ (all decided on 2026-11-20).
 | opensim-rest-php (deb, magicoli/opensim-rest-php, command opensim-rest-cli) | unchanged: a generic client of OpenSimulator's REST console, with or without w4os | ✅ |
 
 GitHub organisation: **way4os** (w4os is taken by an inactive account; way4os also teaches the pronunciation, "way-four-OS"),
-full repository names inside (github.com/way4os/w4os-engine, way4os/opensim-kit…), Composer vendor `w4os/` (free on Packagist). ✅
+full repository names inside (github.com/way4os/w4os-engine, way4os/opensim-kit…), Composer packages `way4os/<repository>`. ✅
 
 GitHub keeps redirecting a renamed repository's old URLs; Packagist gets the new name and the old one marked abandoned with its
 replacement.
