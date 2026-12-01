@@ -440,6 +440,7 @@ External simulators (regions connected directly to the grid):
 Services isolation, to reduce the attack surface (analysis first: security, performance; combinable):
 
 - [ ] w4os manages a grid whose services are split across several Robust instances (assets, inventory, friends, IM… each on its own address), from install to status, restart and diagnostics, and the admin stays clear about which instance serves what (Olivier, 2026-12-01: "le problème à trois corps": login URI + assets URI + simulator). The Grid page's Login Service tab (one field per [LoginService] SRV_ URI) is the first step.
+    - the parts act on each other both ways (his test, 2026-12-01: a public AssetServerURI on a private grid fails, the asset service also has to reach the simulator): the diagnostics test every pair in both directions (viewer ↔ service, simulator ↔ service, service ↔ service), with the network each one sits on (public, private port, LAN).
 
 - [ ] AssetService
     - [ ] separate database: `[AssetService] ConnectionString`
