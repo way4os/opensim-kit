@@ -457,6 +457,7 @@ Services isolation, to reduce the attack surface (analysis first: security, perf
     - [ ] how the services of each grid are told apart (ports, Robust instances, databases)
     - [ ] what a visitor of the public grid can reach of the main one
     - the core has a setting for it: `[HGInventoryAccessModule] CheckSeparateAssets` and `RegionHGAssetServerURI` (GridCommon.ini): grids share user services, inventory included, and keep the assets of the regions apart from those of the users (transfer between the two in the manner of the hypergrid)
+    - prior art, read first: [Experimenting de-centralized grid](https://speculoos.world/lab/2012/03/experimenting-de-centralized-grid/) (Speculoos, 2012), a region of the grid run from another server with its own inventory and asset servers
 - [ ] authentication of the private port
     - [ ] how the protocol works (it seems to be one user/key pair for the grid, not one per authorized party)
         - Robust: `[Network] AuthType = "BasicHttpAuthentication"`, `HttpAuthUsername`, `HttpAuthPassword`; a service section can say `AuthType = "None"`
