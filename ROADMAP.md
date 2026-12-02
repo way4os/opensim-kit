@@ -940,6 +940,11 @@ Engine:
 - [ ] memory/CPU usage monitoring
     - notify admin and/or restart Sim above given thresholds
     - maybe better to suggest a dedicated monitoring tool to handle that
+- [ ] first login of an account made outside the engine (Olivier, 2026-12-02)
+    - Firestorm 7.2.5 removes the body parts and crashes at the first login when the account lacks My Outfits, Received Items or Materials (a race before it knows the Current Outfit); the engine gives them to new accounts (`opensim-engine` 192c2f44)
+    - [ ] a repair step adding the three folders to the accounts made elsewhere (w4os-wp, `create user` typed in the console, accounts that never logged in)
+    - [ ] check an account made from an avatar model (`create user ... <model>`), with the avatar models in the bundled library
+    - [ ] report it to Firestorm (Olivier's call): `LLInitialWearablesFetch::processContents` runs before `initCOFID()`
 
 Kit:
 
@@ -958,6 +963,11 @@ Kit:
 - [ ] bash 4 or later for the scripts that use bash-tools, and bash 3 for the ones a person runs
     - [ ] a guard at the start of `packaging/tools` and of the dev scripts that load bash-tools: stop with a message with bash 3 (the PATH stays the person's)
     - [ ] the scripts shipped to a machine (`setup.sh`, `libexec/setup-frontend.sh`, the cron) do not use bash-tools: they stay compatible with bash 3 (macOS), checked by a test
+- [ ] an embedded web server, FrankenPHP, for a machine without a web server of the system (Olivier, 2026-12-02)
+    - for a machine where Caddy or Apache is not wanted or cannot be installed; custom ports when 80 and 443 are not available
+    - FrankenPHP (Caddy with PHP inside, one binary, Linux and macOS) rather than `php -S`: made for serving, https included
+    - [ ] first, check Imagick with JPEG 2000 in its build (required, no fallback)
+    - kept up to date by us, as the other libraries we ship; maybe the extra of the Laravel app
 - [ ] `opensim online`: show who's online
 - [ ] localize the launcher and the bash scripts with gettext
 - [ ] a first translation of the setup (`locales/fr.po`)
