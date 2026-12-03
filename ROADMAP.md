@@ -720,6 +720,8 @@ w4os plugin, once the features above are covered by the engine and the helpers:
 Features:
 
 - [ ] a signature of its own for each component (engine, helpers, the WordPress and Grav plugins, the mini site, the apps and the satellites): its name and its version in what it serves (a header or a field of its API, and a line in its pages), so that each component knows which version of the other it talks to, and so that the survey of the grids' websites can recognise them without guessing an address
+    - a "Versions" dashboard card (Olivier, 2026-12-03, not urgent): the engine draws the cards but only knows its own machine (`opensim --version -v`: cli, engine, rest-php, cores, .NET, PHP); the bridge that calls it (w4os-wp, Grav plugin) gives its name and version with each API call (the standard way: its User-Agent), the remote simulators answer `show version` on their console, the helpers serve their signature; the card lists each part with its version and where it runs
+    - `opensim --version -v` also prints debug lines (`-v` read as --verbose by the bootstrap: "opt --verbose", "No .env, using defaults…"): only the versions should show
 - [ ] region-owner self-service, the strength of the closed competitor H4HUB/H4OS (Hosting4Opensim's Laravel panel, market study
       2026-11, `opensim-grids-market-study`): restart, backup and restore of a region, its map, a free-cell picker for a new region,
       parcels; for the admins, tickets and mail campaigns. All through the engine API (the "run the grid" layer), shown by every bridge.
