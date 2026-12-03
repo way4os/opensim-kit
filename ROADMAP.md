@@ -976,7 +976,11 @@ Engine:
 - [ ] Speculoos, found before the go-live (2026-12-03), not blocking:
     - the grid info `message` is https://speculoos.world/motd, a 404 on the old site and the new
 - [ ] the grid info `message` (`[GridInfoService] message`, the message of the day the viewers read) is in no admin page: the settings registry (`Settings.php`) knows only `[LoginService] MessageUrl`, without `admin`; both belong in the Grid info page, with the helpers' `motd.php` as the default (Olivier, 2026-12-03)
-    - residences, redoutable and hal still send offline messages to `/helpers/offline.php/SaveMessage/` (V1), a 404 on the old site and the new: their messages to absent avatars are lost; their config to move to V2 (decision of 2026-11-19)
+    - [x] residences, redoutable and hal sent offline messages to `/helpers/offline.php/SaveMessage/` (V1), a 404 on the old site and the new: moved to V2 on 2026-12-03 (files kept as `*.before-offline-v2-20261203`), and the shipped Speculoos preset too (opensim-engine 7ecfcd27)
+- [ ] V1 and V2 side by side on one grid (Olivier, 2026-12-03): a simulator still on V1 must have its messages handled while the others run V2
+    - the storage is shared already: the engine's V1 service (`OfflineMessages`) keeps the messages in Robust's `im_offline`, the table V2 reads, and mails them (the relay works only with V1 for now)
+    - missing: the helpers answer V1 only at an address the grid's config names (`Engine::paths()`, `Grid::helperPaths()`); a grid whose config says V2 names none, so `/helpers/offline.php` is a 404 for the simulators still on V1; the helpers should answer it too (the usual address, or one the grid gives in Helpers.ini)
+    - later: the relay by mail in V2 (the V1 relay is shaky anyway)
 
 Kit:
 
