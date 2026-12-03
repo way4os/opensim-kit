@@ -945,10 +945,12 @@ Engine:
     - [ ] a repair step adding the three folders to the accounts made elsewhere (w4os-wp, `create user` typed in the console, accounts that never logged in)
     - [ ] check an account made from an avatar model (`create user ... <model>`), with the avatar models in the bundled library
     - [ ] report it to Firestorm (Olivier's call): `LLInitialWearablesFetch::processContents` runs before `initCOFID()`
-- [ ] a page chosen with "Select a page" comes back as "Custom URL" with its whole address after saving (Olivier, 2026-12-03, staging.speculoos.world through the engine API of grid.speculoos.world)
+- [x] a page chosen with "Select a page" comes back as "Custom URL" with its whole address after saving (Olivier, 2026-12-03, staging.speculoos.world through the engine API of grid.speculoos.world)
     - expected: the way "Select a page", the menu showing the page by its title, as before saving
     - not on ipsum, where the site and the site the grid knows are the same
     - likely cause: the hostname compared is the grid's (`GridSettings::serviceWay()`, `Grid::site()`: speculoos.world), not the one of the site that asks (staging); it is the site's that counts, they can differ
+    - fixed in the bridges: the site compares the address to its own (`FormView::onSite`; w4os-views 60e242a, w4os-wp d7b83cc5, grav ddd0729)
+- [ ] the real name of a simulator of another machine (`SimName` in its `[Launch]`, on its own machine only); until then the list names it by its regions (opensim-engine 6ab5b0ad)
 
 Kit:
 
