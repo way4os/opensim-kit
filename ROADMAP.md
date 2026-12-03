@@ -947,7 +947,8 @@ Engine:
     - [ ] report it to Firestorm (Olivier's call): `LLInitialWearablesFetch::processContents` runs before `initCOFID()`
 - [ ] a page chosen with "Select a page" comes back as "Custom URL" with its whole address after saving (Olivier, 2026-12-03, staging.speculoos.world through the engine API of grid.speculoos.world)
     - expected: the way "Select a page", the menu showing the page by its title, as before saving
-    - likely cause: `GridSettings::serviceWay()` says `page` only for an address under the site of the grid (`Grid::site()`, speculoos.world), never under the site that asks (staging); the bridge knows its own pages and should be the one to tell
+    - not on ipsum, where the site and the site the grid knows are the same
+    - likely cause: the hostname compared is the grid's (`GridSettings::serviceWay()`, `Grid::site()`: speculoos.world), not the one of the site that asks (staging); it is the site's that counts, they can differ
 
 Kit:
 
