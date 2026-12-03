@@ -42,6 +42,7 @@ Priorities, in this order:
 
 - [ ] 1. engine and CLI working, to move every simulator of Speculoos to v3/podman (grandplace already runs v3)
     - [ ] read-only inventory of the simulators to move: redoutable, residences, grandplace, the welcome simulator of grid
+    - [ ] redoutable draws its map once a week, Monday 06:00 UTC (`GenerateMaptiles = false` in its sim ini since 2026-12-03: Warp3D took 25-30 min at each start and the region registers only after it), by `screen -X stuff "generate map"` in the crontab of magic; when it moves to v3 and REST: `opensim rest <instance> -- generate map`, or a task of the engine for the simulators whose map is not drawn at start
     - [ ] a first test simulator, a backup before each one
     - [ ] restore command, `opensim ports --ufw --from`, systemd supervision (`opensim.service`)
     - [ ] every instance moves to the REST console, no more screen (Olivier, 2026-12-03)
