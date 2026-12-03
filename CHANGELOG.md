@@ -1,5 +1,7 @@
 ## Changelog
 
+### Unreleased
+
 ### 3.0.0-beta.16
 
 - update (composer): the package is way4os/opensim-kit
