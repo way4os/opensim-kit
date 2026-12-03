@@ -945,6 +945,9 @@ Engine:
     - [ ] a repair step adding the three folders to the accounts made elsewhere (w4os-wp, `create user` typed in the console, accounts that never logged in)
     - [ ] check an account made from an avatar model (`create user ... <model>`), with the avatar models in the bundled library
     - [ ] report it to Firestorm (Olivier's call): `LLInitialWearablesFetch::processContents` runs before `initCOFID()`
+- [ ] a page chosen with "Select a page" comes back as "Custom URL" with its whole address after saving (Olivier, 2026-12-03, staging.speculoos.world through the engine API of grid.speculoos.world)
+    - expected: the way "Select a page", the menu showing the page by its title, as before saving
+    - likely cause: `GridSettings::serviceWay()` says `page` only for an address under the site of the grid (`Grid::site()`, speculoos.world), never under the site that asks (staging); the bridge knows its own pages and should be the one to tell
 
 Kit:
 
