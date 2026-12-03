@@ -975,6 +975,7 @@ Engine:
 - [ ] the engine bundled in a site that uses a remote engine reads files of the machine (warnings in the debug log of staging.speculoos.world, open_basedir: `GridOptions.php` 249 and 769, `MapRenderer.php` 36 and 58, `SystemProcessTable.php` 92); and `Undefined array key` warnings: textgen, parser, eventsparser in the helpers' `Engine.php` 159, group in w4os-wp `SettingsPage.php` 157
 - [ ] Speculoos, found before the go-live (2026-12-03), not blocking:
     - the grid info `message` is https://speculoos.world/motd, a 404 on the old site and the new
+- [ ] the grid info `message` (`[GridInfoService] message`, the message of the day the viewers read) is in no admin page: the settings registry (`Settings.php`) knows only `[LoginService] MessageUrl`, without `admin`; both belong in the Grid info page, with the helpers' `motd.php` as the default (Olivier, 2026-12-03)
     - residences, redoutable and hal still send offline messages to `/helpers/offline.php/SaveMessage/` (V1), a 404 on the old site and the new: their messages to absent avatars are lost; their config to move to V2 (decision of 2026-11-19)
 
 Kit:
