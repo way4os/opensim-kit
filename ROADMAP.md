@@ -44,6 +44,7 @@ Priorities, in this order:
     - [ ] read-only inventory of the simulators to move: redoutable, residences, grandplace, the welcome simulator of grid
     - [ ] a first test simulator, a backup before each one
     - [ ] restore command, `opensim ports --ufw --from`, systemd supervision (`opensim.service`)
+    - [ ] every instance moves to the REST console, no more screen (Olivier, 2026-12-03)
 - [ ] 2. helpers working, to move the Robust server grid.speculoos.world
     - [x] the v3 helpers run on watta.world (live)
     - [ ] w4os 2.x keeps working: same database, same helper URLs (contract test on a copy of the grid database)
@@ -542,7 +543,7 @@ Kit, setup and configuration:
     - [ ] decide what to do of the comments an operator wrote in a file that is merged
 - [ ] kit: `InstallConfig` (w4os.conf) on the one reader of ini files
 - [ ] operational prompts of `PresetUi` (enable, start, database administrator) as options of the calls
-- [ ] `screen` is not a dependency (to review with the whole setup)
+- [ ] `screen` is not a dependency (to review with the whole setup); decided 2026-12-03: we stop using screen, the Speculoos instances move to REST
     - without it the consoles are the REST ones only (the default anyway)
     - today `Installer` requires it and `setup.sh` installs it
 - [ ] standalone: one simulator with its own services (no Robust), made by the setup like a grid
@@ -955,7 +956,7 @@ Engine:
 - [ ] the state of the simulators and regions (Olivier, 2026-12-03; today each simulator asked at /simstatus/ when a list or the status is read, kept a minute: `Simulator::answering()`, opensim-engine 3e9f7cc3, 4b823b19)
     - a longer cache by default, with a setting to change it, and a way to force the live state when it matters
     - a scheduled task of the engine that asks the regions and writes their RegionOnline flag, and last_seen when they are really online; the lists then read the table only
-    - keep it cheap for the search engine, which may cover hundreds of regions
+    - one source of truth: one method says a Region is online, one says a Simulator is; the search engine uses the same Region and Simulator models, so the same method, over hundreds of regions: asking at each read multiplies the requests, hence the scheduled task writes the state and every read takes it from the table
 - [ ] the simulators filtered like the regions in the filter row: All, Enabled, Disabled, Running, Stopped
 - [ ] Enabled/Disabled is ambiguous: a simulator of another machine shows disabled (the engine cannot tell, `enabled` null) while it may run; say it is unknown there, or show it only for the simulators of this machine
 
