@@ -983,6 +983,10 @@ Engine:
     - missing: the helpers answer V1 only at an address the grid's config names (`Engine::paths()`, `Grid::helperPaths()`); a grid whose config says V2 names none, so `/helpers/offline.php` is a 404 for the simulators still on V1; the helpers should answer it too (the usual address, or one the grid gives in Helpers.ini)
     - later: the relay by mail in V2 (the V1 relay is shaky anyway)
 
+- [ ] a way to start the simulators fast without losing the quality of the map (Olivier, 2026-12-03)
+    - today Warp3D draws the map at start, before the region registers: 20 min for Reaction, 25-30 min for Redoutable (every texture of the region decoded, the broken ones included)
+    - to look at: draw it after the region registers (in the background), keep the last tile and redraw it only when the region changed, a task of the engine at a quiet hour, the lighter options of Warp3D (TexturePrimSize, RenderMaxHeight); Warp3D kept for our own regions, the basic generator for the others is an option, not the goal
+
 Kit:
 
 - [ ] setup from a clone: the archive of the core belongs in `core/releases/`
