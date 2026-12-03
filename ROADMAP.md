@@ -522,6 +522,14 @@ Checks on real installs:
 
 ### 3.0.0 (stable; CLI, Debian packages, web app)
 
+Statistics of a grid, for the next release (Olivier, 2026-12-03):
+
+- [ ] the regions and the area of the grid info block: registered or online, a choice in the admin (today `Stats::of()` counts every row of the regions table, `SELECT COUNT(*) FROM regions`, as 2.8 did; 10 of the 28 regions of Speculoos are offline)
+    - the links to other grids (HYPERLINK) are counted today too: never count them
+    - online is the state of the one source of truth (the scheduled check of the regions, Backlog › Engine)
+- [ ] a Stats tab on the page of the grid: this choice, and the "Exclude from stats" of the avatars moved there
+- [ ] tests for both choices, in the engine and in each bridge
+
 Kit, setup and configuration:
 
 - [ ] setup: work from regions, not from grid/sims (a design flaw)
