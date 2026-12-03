@@ -952,6 +952,13 @@ Engine:
     - fixed in the bridges: the site compares the address to its own (`FormView::onSite`; w4os-views 60e242a, w4os-wp d7b83cc5, grav ddd0729)
 - [ ] the real name of a simulator of another machine (`SimName` in its `[Launch]`, on its own machine only); until then the list names it by its regions (opensim-engine 6ab5b0ad)
 
+- [ ] the state of the simulators and regions (Olivier, 2026-12-03; today each simulator asked at /simstatus/ when a list or the status is read, kept a minute: `Simulator::answering()`, opensim-engine 3e9f7cc3, 4b823b19)
+    - a longer cache by default, with a setting to change it, and a way to force the live state when it matters
+    - a scheduled task of the engine that asks the regions and writes their RegionOnline flag, and last_seen when they are really online; the lists then read the table only
+    - keep it cheap for the search engine, which may cover hundreds of regions
+- [ ] the simulators filtered like the regions in the filter row: All, Enabled, Disabled, Running, Stopped
+- [ ] Enabled/Disabled is ambiguous: a simulator of another machine shows disabled (the engine cannot tell, `enabled` null) while it may run; say it is unknown there, or show it only for the simulators of this machine
+
 Kit:
 
 - [ ] setup from a clone: the archive of the core belongs in `core/releases/`
