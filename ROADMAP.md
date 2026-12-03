@@ -971,6 +971,12 @@ Engine:
 - [ ] the simulators filtered like the regions in the filter row: All, Enabled, Disabled, Running, Stopped
 - [ ] Enabled/Disabled is ambiguous: a simulator of another machine shows disabled (the engine cannot tell, `enabled` null) while it may run; say it is unknown there, or show it only for the simulators of this machine
 
+- [ ] the diagnostics of the search and guide pages are wrong (Olivier, 2026-12-03): `Health::pages()` asks a page the site serves to contain the block of the helpers (`blockMarker`), but which solution a page uses cannot be known; check that it answers, as a page, nothing more
+- [ ] the engine bundled in a site that uses a remote engine reads files of the machine (warnings in the debug log of staging.speculoos.world, open_basedir: `GridOptions.php` 249 and 769, `MapRenderer.php` 36 and 58, `SystemProcessTable.php` 92); and `Undefined array key` warnings: textgen, parser, eventsparser in the helpers' `Engine.php` 159, group in w4os-wp `SettingsPage.php` 157
+- [ ] Speculoos, found before the go-live (2026-12-03), not blocking:
+    - the grid info `message` is https://speculoos.world/motd, a 404 on the old site and the new
+    - residences, redoutable and hal still send offline messages to `/helpers/offline.php/SaveMessage/` (V1), a 404 on the old site and the new: their messages to absent avatars are lost; their config to move to V2 (decision of 2026-11-19)
+
 Kit:
 
 - [ ] setup from a clone: the archive of the core belongs in `core/releases/`
