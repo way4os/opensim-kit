@@ -47,6 +47,7 @@ Priorities, in this order:
     - [ ] every instance moves to the REST console, no more screen (Olivier, 2026-12-03)
         - [x] grid.speculoos.world: Robust (8004) and Welcome (9047), done by hand 2026-12-03 (files kept as `*.before-rest-20261203`)
         - [ ] a command that does it (switch an existing instance from screen to REST: port by the setup's rule, user and password made as the setup makes them, [Network] of its file, setup.json, restart), so the other machines move without hand edits
+        - [ ] its firewall: the console port closed to everyone (on grid.speculoos.world, 9047 is denied before the OpenSim profile's 9000-9900 opening), and on a simulator of another machine open to the grid server only (grid.speculoos.world, 95.217.6.1), so the engine there reaches every console (Olivier, 2026-12-03)
 - [ ] 2. helpers working, to move the Robust server grid.speculoos.world
     - [x] the v3 helpers run on watta.world (live)
     - [ ] w4os 2.x keeps working: same database, same helper URLs (contract test on a copy of the grid database)
