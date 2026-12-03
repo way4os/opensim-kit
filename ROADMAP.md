@@ -719,6 +719,7 @@ w4os plugin, once the features above are covered by the engine and the helpers:
 
 Features:
 
+- [ ] to think over (Olivier, 2026-12-03): one Tabler admin shared by every bridge (the one of the Grav plugin), the WordPress plugin only adding its shortcuts and menus, instead of a second admin rebuilt with WordPress' own components; weigh it against the platform-first rule (wp-admin look) before any work
 - [ ] a view page for each simulator (Olivier, 2026-12-03, later): the simulator itself and a mini list of its regions, next to its edit page
 - [ ] a signature of its own for each component (engine, helpers, the WordPress and Grav plugins, the mini site, the apps and the satellites): its name and its version in what it serves (a header or a field of its API, and a line in its pages), so that each component knows which version of the other it talks to, and so that the survey of the grids' websites can recognise them without guessing an address
     - a "Versions" dashboard card (Olivier, 2026-12-03, not urgent): the engine draws the cards but only knows its own machine (`opensim --version -v`: cli, engine, rest-php, cores, .NET, PHP); the bridge that calls it (w4os-wp, Grav plugin) gives its name and version with each API call (the standard way: its User-Agent), the remote simulators answer `show version` on their console, the helpers serve their signature; the card lists each part with its version and where it runs
