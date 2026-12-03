@@ -13,6 +13,9 @@ Read on residences 2026-11-17 (read-only, Olivier's go typed in the session): th
 - Backup done and checked (DB dump gzip -t, OAR, config tar): see `old-backup` results in `/var/backups/<short>/magic/opensim-charm/`.
 - v3 packages installed on the server (they create the user and group `opensim`); the target grid exists on the machine (plan against it, not against a test grid).
 - Plan read and accepted: `opensim import --simulator FILE [--simulator FILE …] GRID` (plan only, nothing written).
+- When the grid runs on another server: an API key of the grid's engine, made there (`sudo -u opensim opensim api-key create SIM-HOST`, shown once),
+  and the address of that engine's API, reachable from this server. With them, the import gives the console of each simulator to the grid
+  (step 3). The key is given in `OPENSIM_GRID_API_KEY` or typed when asked, never on the command line.
 
 ## 0b. What the plan does before writing (engine f6478f4, CLI fe35af0)
 
@@ -94,6 +97,11 @@ Rollback (new one not good): `opensim stop GRID.SIM`, `opensim disable GRID.SIM`
 
 ## 3. After
 
+- The console of each simulator given to the engine of the grid, when the grid runs on another server: done by the import when it ran with
+  `--grid-api http://GRID_HOST:PORT/api` and a key; else, or again, `OPENSIM_GRID_API_KEY=… opensim simulator console-handover SIM… --grid-api http://GRID_HOST:PORT/api`.
+  Each simulator keeps its own console user and password; the grid keeps them under the address its regions give the simulator (`IP:port`) and
+  reaches the console there: its console port must be open to the grid server. Check on the grid server: `sudo -u opensim opensim api GET /simulators`
+  shows `consoleUser` and `consolePort` for it.
 - Remove the ACL if one was granted (step 1).
 - Old install kept untouched for a while (rollback); the cron stays disabled for the migrated simulators.
 - Delete the scratch copies of the config (they hold DB passwords).
