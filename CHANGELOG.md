@@ -1,5 +1,9 @@
 ## Changelog
 
+### 3.0.0-beta.16
+
+- update (composer): the package is way4os/opensim-kit
+
 ### 3.0.0-beta.15
 
 - change (packaging): Gloebit suggested, not installed: kickstart --with gloebit; opensimsearch the one default module
