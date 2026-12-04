@@ -739,6 +739,7 @@ Features:
     - a possible entry: add the grid to the viewer (its login address, the way the grid manager of the viewer takes it)
 - [ ] world maps (navigable map on the web)
     - privacy of the region picker (Olivier, 2026-12-03): the web map lists every region of the grid as soon as it opens, private ones included; find the most standard way to keep a region out of the list (an existing OpenSim region flag or estate setting first, e.g. what the viewer's map search and search hide), and/or show the list only after 2 or 3 typed characters, as the viewer's map search does
+    - a home button on the web map, back to the default view (Olivier, 2026-12-04)
     - an engine endpoint that shows a place on the web map, with its teleport links, as Second Life does (maps.secondlife.com): no viewer has a link that opens its map from a browser
     - then the contextual teleport link offers "Show on the map" in a browser too, pointing to that endpoint (in the viewer it is `app/worldmap` already)
 - [ ] the teleport links of the events (search, query.php): they reach the viewer through the search's own answers, not a web page, so maybe the formats that work in the chat (`app/teleport`, `app/worldmap`, `hop:///app/...`). Test on a public grid open to the hypergrid where the events' formatting can be changed freely (not Speculoos: watta.world?), towards another grid; then the engine gives that format to the events like tpLinks() does for pages
