@@ -34,6 +34,61 @@ Dates (2026):
 | the 5 crashed simulators of hal                | a new stable beta                                                  |
 | 3.0 before OSCC                                | all of the above (the manager can stay a beta)                     |
 
+### Priorities after OSCC (Olivier, 2026-12-04)
+
+The next work, before the rest of 3.1 and 3.2. The items of the first list are the "What's next" of the OSCC talk.
+
+- [ ] the three-body problem: several Robust instances, then safe guest simulators
+    - [ ] w4os manages a grid whose services are split across several Robust instances (assets, inventory, friends, IM… each on its own address), from install to status, restart and diagnostics, and the admin stays clear about which instance serves what (Olivier, 2026-12-01: "le problème à trois corps": login URI + assets URI + simulator). The Grid page's Login Service tab (one field per [LoginService] SRV_ URI) is the first step.
+        - the parts act on each other both ways (his test, 2026-12-01: a public AssetServerURI on a private grid fails, the asset service also has to reach the simulator): the diagnostics test every pair in both directions (viewer ↔ service, simulator ↔ service, service ↔ service), with the network each one sits on (public, private port, LAN).
+    - [ ] Guest simulators (outside users connecting a simulator to our grids), after the v3 release
+        - the private port is never public: an open private port lets anyone connect a simulator unverified (what OSGrid met)
+        - until then, the private ports are open to known servers only (ours first, then local machines such as vonda or amy)
+        - the guest must be identified: confirm that the connecting IP is the guest's
+        - one of (to analyse, combinable):
+            - [ ] Robust's own authentication (already in the OpenSim code)
+            - [ ] a secondary Robust for guests only: the private services only, on the same databases (exhaustive tests first)
+            - [ ] a sands/dyndns2 identity (account on sands, hostname kept on the current IP) feeding the allow list of the firewall
+        - first case: a friend's simulator refused on the Robust private port of speculoos.world (2026-11-14)
+- [ ] web / GUI setup wizard: two different approaches, both wanted (the base exists: the former installer had it)
+    - [ ] web setup beyond the quick setup (`tests/Packaging/wizardweb-grid-scenario.sh` makes a grid, its simulator and its region in the browser, as a person who is not the user of the install, and starts them)
+        - [ ] advanced setup
+        - [ ] core installed from the page
+        - [ ] more regions and simulators
+        - [ ] remote grid
+    - [ ] GUI setup wizard
+- [ ] email forwarding in the Offline Messages V2 module: V1 (helpers) forwards by email already, and w4os supports it; V2 has no mail relay
+- [ ] AI integration: in-world building (probably the first one tackled)
+- [ ] AI integration: NPC chatbots (most of it exists already)
+    - [ ] centralized NPC chatbot (avoid full chat script baked into NPC image, uneditable)
+- [ ] AI integration: MCP
+- [ ] region-owner self-service (Olivier: settings, restart, backup, restore, ban...), the strength of the closed competitor H4HUB/H4OS (Hosting4Opensim's Laravel panel, market study
+      2026-11, `opensim-grids-market-study`): restart, backup and restore of a region, its map, a free-cell picker for a new region,
+      parcels; for the admins, tickets and mail campaigns. All through the engine API (the "run the grid" layer), shown by every bridge.
+      What H4HUB lacks and w4os keeps: design choice first (Olivier: our best asset, their site hurts the eyes), openness (leaving
+      the host keeps the site), multilingual, hypergrid search and profiles
+- [ ] avatar self-service: inventory repair, backup...
+- [ ] shared library: scripts, default avatars, furniture and objects (pick folders from grid owners inventory and add to grid library)
+    - [ ] `install/iar2library`, `install/inv2library`: fill the common library that is in the inventory of the avatars
+        - keep the logic
+        - [ ] adapt as commands of the application (they still load the gone bash helpers)
+    - [ ] parcel naming object in the library of the grid
+        - the object is the script of `share/ossl-scripts` that names the parcel after the region
+        - [ ] part of the library of the grid too: the original stays available to the users, a copy is rezzed in each new region
+        - [ ] the operator chooses what a new region gets at its start (name of the parcel, music, media, flags): the script is the place for it
+    - [ ] a bundled collection of default avatars (avatar models are supported, none is shipped)
+
+Also a priority, not in the talk:
+
+- [ ] scrup (script update server): it exists, to integrate
+- [ ] the rendering engine: one engine for the pictures of text, replacing `textgen`: the one of 2do-mahna-mahna (2do rendering engine), generalized and integrated
+    - columns, a header, a footer, the proportions of the prim (1x1, 1.5x1 and 1x1.5 give different results)
+    - [ ] 2do board uses it
+    - [ ] the calendar of events (2do) and the destinations in world use it
+    - [ ] `textgen` becomes a simplified version of the same engine (`Assets\TextRendererInterface` is the place)
+    - [ ] `textgen.php` and its parameters stay as they are: hundreds of objects in world call them (`Api\Legacy::textgen()`)
+    - [ ] the picture of the monitor (`format=png`, square today) takes the proportions of the prim
+
 ### Before OSCC (12-05/06): the order of the work
 
 The kit itself (`opensim-kit`, its items below) is suspended: it comes back after all of this.
@@ -444,9 +499,6 @@ External simulators (regions connected directly to the grid):
 
 Services isolation, to reduce the attack surface (analysis first: security, performance; combinable):
 
-- [ ] w4os manages a grid whose services are split across several Robust instances (assets, inventory, friends, IM… each on its own address), from install to status, restart and diagnostics, and the admin stays clear about which instance serves what (Olivier, 2026-12-01: "le problème à trois corps": login URI + assets URI + simulator). The Grid page's Login Service tab (one field per [LoginService] SRV_ URI) is the first step.
-    - the parts act on each other both ways (his test, 2026-12-01: a public AssetServerURI on a private grid fails, the asset service also has to reach the simulator): the diagnostics test every pair in both directions (viewer ↔ service, simulator ↔ service, service ↔ service), with the network each one sits on (public, private port, LAN).
-
 - [ ] AssetService
     - [ ] separate database: `[AssetService] ConnectionString`
     - [ ] separate Robust instance (multiple Robust instances per grid): `[ServiceList] AssetServiceConnector`
@@ -724,11 +776,6 @@ Features:
 - [ ] a signature of its own for each component (engine, helpers, the WordPress and Grav plugins, the mini site, the apps and the satellites): its name and its version in what it serves (a header or a field of its API, and a line in its pages), so that each component knows which version of the other it talks to, and so that the survey of the grids' websites can recognise them without guessing an address
     - a "Versions" dashboard card (Olivier, 2026-12-03, not urgent): the engine draws the cards but only knows its own machine (`opensim --version -v`: cli, engine, rest-php, cores, .NET, PHP); the bridge that calls it (w4os-wp, Grav plugin) gives its name and version with each API call (the standard way: its User-Agent), the remote simulators answer `show version` on their console, the helpers serve their signature; the card lists each part with its version and where it runs
     - `opensim --version -v` also prints debug lines (`-v` read as --verbose by the bootstrap: "opt --verbose", "No .env, using defaults…"): only the versions should show
-- [ ] region-owner self-service, the strength of the closed competitor H4HUB/H4OS (Hosting4Opensim's Laravel panel, market study
-      2026-11, `opensim-grids-market-study`): restart, backup and restore of a region, its map, a free-cell picker for a new region,
-      parcels; for the admins, tickets and mail campaigns. All through the engine API (the "run the grid" layer), shown by every bridge.
-      What H4HUB lacks and w4os keeps: design choice first (Olivier: our best asset, their site hurts the eyes), openness (leaving
-      the host keeps the site), multilingual, hypergrid search and profiles
 - [ ] the owner of a grid as an administrator of its sites, only while the grid has no god: 3.0 gives it, always, to the owner of the first estate whatever its user level (`accessLevel`, `owner`); an owner of the first estate who has become a secondary one would keep the rights of a god, a rare case, not an impossible one
     - an administrators list in the w4os settings (an ACL): when it is empty and the grid has no god (a service account is not one), the owner of the first estate is added to it
     - the engine reads both, the list and the user levels, to know whether an avatar is an administrator; the administrator who adds user levels or administrators later removes the first one from the list or keeps it, as needed
@@ -747,14 +794,6 @@ Features:
 - [ ] viewer actions, a set of formats given by the engine like the teleport links (`Destination`): the profile of an avatar, a place, the map, a grid to add to the viewer (`hop:///app/gridmanager/addgrid/...`, OpenSimWorld's "Add Grid")...; the app commands of Firestorm, their forms and where each works (a web page, the viewer, its login page) in [docs/proposals/viewer-links.md](docs/proposals/viewer-links.md)
 - [ ] avatar picker
 - [ ] user inventory management (provided by engine, for UI), provided ready to display as a tree (folders, subfolders, items...)
-- [ ] shared library (pick folders from grid owners inventory and add to grid library)
-    - [ ] `install/iar2library`, `install/inv2library`: fill the common library that is in the inventory of the avatars
-        - keep the logic
-        - [ ] adapt as commands of the application (they still load the gone bash helpers)
-    - [ ] parcel naming object in the library of the grid
-        - the object is the script of `share/ossl-scripts` that names the parcel after the region
-        - [ ] part of the library of the grid too: the original stays available to the users, a copy is rezzed in each new region
-        - [ ] the operator chooses what a new region gets at its start (name of the parcel, music, media, flags): the script is the place for it
 - [ ] sections of the search database (places, events, classifieds)
 - [ ] finer rights of the members of a grid
 - [ ] registration types of a grid
@@ -839,11 +878,6 @@ Installation:
         - [ ] `setup.sh` installs it
     - [ ] clone on macOS tried to the end
     - [ ] test macOS (Homebrew), which the container scenario does not cover
-- [ ] web setup beyond the quick setup (`tests/Packaging/wizardweb-grid-scenario.sh` makes a grid, its simulator and its region in the browser, as a person who is not the user of the install, and starts them)
-    - [ ] advanced setup
-    - [ ] core installed from the page
-    - [ ] more regions and simulators
-    - [ ] remote grid
 - [ ] machine install screens as data
 - [ ] mode where the app is cloned in the folder of the site and locks itself once configured (WordPress-like)
 
@@ -905,18 +939,8 @@ w4os plugin:
       to different search engines. A local search engine reads Robust's database and finds them; an external one (2do.directory)
       cannot, so a grid using an external search engine has no classifieds in its results.
     - [ ] (3.1 or 3.2) a grid publishes its classifieds to the external search engine, so it returns them in its results
-- [ ] one rendering engine for the pictures of text: the one of 2do-mahna-mahna
-    - columns, a header, a footer, the proportions of the prim (1x1, 1.5x1 and 1x1.5 give different results)
-    - [ ] 2do board uses it
-    - [ ] the calendar of events (2do) and the destinations in world use it
-    - [ ] `textgen` becomes a simplified version of the same engine (`Assets\TextRendererInterface` is the place)
-    - [ ] `textgen.php` and its parameters stay as they are: hundreds of objects in world call them (`Api\Legacy::textgen()`)
-    - [ ] the picture of the monitor (`format=png`, square today) takes the proportions of the prim
 - [ ] Mega board: combine Teleport Board, 2d Events and Advertising/Communication, implement 2do Board server-side rendering on specific linked prims/faces for each
 - [ ] offline messaging: handle hypergrid/centralized (part of the exchanges are only between sender simulator and viewer, not querying either sender home grid or recipient home grid for proper helpers handling)
-- [ ] centralized NPC chatbot (avoid full chat script baked into NPC image, uneditable)
-- [ ] AI integration: chatbot
-- [ ] AI integration: MCP
 - [ ] profile stream, see `opensim-flux` project
     - [ ] `opensim-flux`: a project of its own, to be added as a submodule when it starts (the plan is in its README)
         - optional social stream by avatar, on ActivityPub
@@ -940,15 +964,6 @@ w4os plugin:
 - [ ] Ticketing: functionalties similar to laravel magicoli/two-way-tickets, but independant from framework, issues linked to grid/simulator and can be linked by admin to the related github repo (not a single specific repo but the one involved in the issue)
 - [ ] Mac: alternative MacPorts support
 - [ ] Setup: disambiguate Simulators and Regions in default naming convention (Welcome -> "Welcome Simulator" to distinguish it from its region "Welcome")
-- [ ] Guest simulators (outside users connecting a simulator to our grids), after the v3 release
-    - the private port is never public: an open private port lets anyone connect a simulator unverified (what OSGrid met)
-    - until then, the private ports are open to known servers only (ours first, then local machines such as vonda or amy)
-    - the guest must be identified: confirm that the connecting IP is the guest's
-    - one of (to analyse, combinable):
-        - [ ] Robust's own authentication (already in the OpenSim code)
-        - [ ] a secondary Robust for guests only: the private services only, on the same databases (exhaustive tests first)
-        - [ ] a sands/dyndns2 identity (account on sands, hostname kept on the current IP) feeding the allow list of the firewall
-    - first case: a friend's simulator refused on the Robust private port of speculoos.world (2026-11-14)
 
 ## Backlog (no milestone), by package
 
